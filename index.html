@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClubSide - Sports Club Management Platform</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'club-blue': '#1E5EF3',
+              'club-green': '#10B981',
+              'club-dark': '#0F172A',
+              'club-gray': '#64748B'
+            },
+            fontFamily: {
+              'jakarta': ['Plus Jakarta Sans', 'sans-serif']
+            }
+          }
+        }
+      }
+    </script>
+
+    <style>
+      html, body { height: 100%; margin: 0; }
+      .gradient-text {
+        background: linear-gradient(135deg, #1E5EF3 0%, #10B981 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .hover-lift {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .hover-lift:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px rgba(30, 94, 243, 0.15);
+      }
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+      }
+      .float-animation {
+        animation: float 6s ease-in-out infinite;
+      }
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fade-in {
+        animation: fadeInUp 0.8s ease-out forwards;
+      }
+      .animate-delay-1 { animation-delay: 0.1s; }
+      .animate-delay-2 { animation-delay: 0.2s; }
+      .animate-delay-3 { animation-delay: 0.3s; }
+      .animate-delay-4 { animation-delay: 0.4s; }
+      body { box-sizing: border-box; }
+    </style>
+  </head>
+
+  <body class="h-full font-jakarta bg-white text-club-dark overflow-auto">
+    <div class="w-full min-h-full">
+
+      <!-- Navigation -->
+      <nav class="w-full px-6 py-5 bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-100">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <!-- Simple gradient icon -->
+            <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+              <rect x="2" y="2" width="36" height="36" rx="10" fill="url(#logoGrad)" />
+              <path d="M12 20C12 15.5817 15.5817 12 20 12C24.4183 12 28 15.5817 28 20C28 24.4183 24.4183 28 20 28" stroke="white" stroke-width="3" stroke-linecap="round" />
+              <circle cx="20" cy="20" r="4" fill="white" />
+              <defs>
+                <linearGradient id="logoGrad" x1="2" y1="2" x2="38" y2="38">
+                  <stop stop-color="#1E5EF3" />
+                  <stop offset="1" stop-color="#10B981" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="text-xl font-bold">ClubSide</span>
+          </div>
+          <button id="nav-cta" class="px-5 py-2.5 bg-club-blue text-white font-semibold rounded-full hover:bg-blue-600 transition-colors text-sm">
+            Request a demo
+          </button>
+        </div>
+      </nav>
+
+      <!-- Hero Section -->
+      <section class="w-full px-6 py-20 lg:py-28 bg-gradient-to-b from-blue-50/50 to-white">
+        <div class="max-w-6xl mx-auto">
+          <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8 opacity-0 animate-fade-in">
+              <h1 id="hero-title" class="text-4xl lg:text-5xl xl:text-6xl font-extrabold leading-tight">
+                Manage your <span class="gradient-text">sports club</span> in one place
+              </h1>
+              <p id="hero-subtitle" class="text-lg lg:text-xl text-club-gray leading-relaxed max-w-xl">
+                ClubSide centralizes athletes, trainings, attendance, fees, equipment and internal communications so your staff spends less time in spreadsheets and more time on the court.
+              </p>
+              <div class="flex flex-wrap gap-4">
+                <button id="hero-cta" class="px-8 py-4 bg-club-blue text-white font-bold rounded-full hover:bg-blue-600 transition-all hover:shadow-lg hover:shadow-blue-500/25 text-lg">
+                  Request a demo
+                </button>
+                <button class="px-8 py-4 border-2 border-gray-200 text-club-dark font-semibold rounded-full hover:border-club-blue hover:text-club-blue transition-colors text-lg">
+                  Learn more
+                </button>
+              </div>
+            </div>
+
+            <div class="relative opacity-0 animate-fade-in animate-delay-2">
+              <div class="float-animation">
+                <div class="bg-white rounded-3xl shadow-2xl shadow-blue-500/10 p-6 border border-gray-100">
+                  <div class="flex items-center gap-3 mb-6">
+                    <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                  </div>
+                  <div class="space-y-4">
+                    <div class="flex items-center gap-4 p-4 bg-blue-50 rounded-2xl">
+                      <div class="w-12 h-12 bg-club-blue rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                      </div>
+                      <div>
+                        <p class="font-semibold">Members in one place</p>
+                        <p class="text-2xl font-bold text-club-blue">All your athletes</p>
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                      <div class="p-4 bg-green-50 rounded-2xl">
+                        <p class="text-sm text-club-gray">Today</p>
+                        <p class="text-xl font-bold text-club-green">Trainings</p>
+                      </div>
+                      <div class="p-4 bg-gray-50 rounded-2xl">
+                        <p class="text-sm text-club-gray">This week</p>
+                        <p class="text-xl font-bold">Attendance</p>
+                      </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                      <span class="px-3 py-1.5 bg-blue-100 text-club-blue text-sm font-medium rounded-full">Teams</span>
+                      <span class="px-3 py-1.5 bg-green-100 text-club-green text-sm font-medium rounded-full">Trainings</span>
+                      <span class="px-3 py-1.5 bg-orange-100 text-orange-600 text-sm font-medium rounded-full">Fees</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Benefits Section -->
+      <section class="w-full px-6 py-20 lg:py-28">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center mb-16">
+            <p class="text-club-blue font-semibold mb-3 uppercase tracking-wide text-sm">Why ClubSide?</p>
+            <h2 class="text-3xl lg:text-4xl font-bold mb-4">Built for real sports clubs</h2>
+            <p class="text-club-gray text-lg max-w-2xl mx-auto">
+              Stop juggling spreadsheets, chat groups and paper lists. ClubSide brings your club operations together.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-8">
+            <div class="p-8 rounded-3xl bg-gradient-to-br from-blue-50 to-white border border-blue-100 hover-lift">
+              <div class="w-14 h-14 bg-club-blue rounded-2xl flex items-center justify-center mb-6">
+                <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold mb-3">Save time on admin</h3>
+              <p class="text-club-gray">
+                Reduce time spent on spreadsheets and manual updates by keeping everything in one system.
+              </p>
+            </div>
+
+            <div class="p-8 rounded-3xl bg-gradient-to-br from-green-50 to-white border border-green-100 hover-lift">
+              <div class="w-14 h-14 bg-club-green rounded-2xl flex items-center justify-center mb-6">
+                <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold mb-3">Keep everything organized</h3>
+              <p class="text-club-gray">
+                Keep athletes, teams, trainings and fees structured and accessible to staff and board.
+              </p>
+            </div>
+
+            <div class="p-8 rounded-3xl bg-gradient-to-br from-purple-50 to-white border border-purple-100 hover-lift">
+              <div class="w-14 h-14 bg-purple-500 rounded-2xl flex items-center justify-center mb-6">
+                <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold mb-3">Happier staff and coaches</h3>
+              <p class="text-club-gray">
+                Clear information and less chaos in schedules and payments makes everyone's job easier.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="w-full px-6 py-20 lg:py-28 bg-club-dark text-white">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center mb-16">
+            <p class="text-club-green font-semibold mb-3 uppercase tracking-wide text-sm">Features</p>
+            <h2 class="text-3xl lg:text-4xl font-bold mb-4">Everything your club needs</h2>
+            <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+              Practical tools designed for everyday club management.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group">
+              <div class="w-12 h-12 bg-club-blue/20 rounded-xl flex items-center justify-center mb-4 group-hover:bg-club-blue/30 transition-colors">
+                <svg class="w-6 h-6 text-club-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold mb-2">Athlete & member profiles</h3>
+              <p class="text-gray-400 text-sm">
+                Profiles with documents, notes and attendance history for each athlete.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group">
+              <div class="w-12 h-12 bg-club-green/20 rounded-xl flex items-center justify-center mb-4 group-hover:bg-club-green/30 transition-colors">
+                <svg class="w-6 h-6 text-club-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold mb-2">Trainings & teams</h3>
+              <p class="text-gray-400 text-sm">
+                Manage teams or age groups, plan trainings and see what happens each day.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group">
+              <div class="w-12 h-12 bg-yellow-500/20 rounded-xl flex items-center justify-center mb-4 group-hover:bg-yellow-500/30 transition-colors">
+                <svg class="w-6 h-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold mb-2">Fees & memberships</h3>
+              <p class="text-gray-400 text-sm">
+                Track who is up to date with membership fees and who is in delay.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group">
+              <div class="w-12 h-12 bg-pink-500/20 rounded-xl flex items-center justify-center mb-4 group-hover:bg-pink-500/30 transition-colors">
+                <svg class="w-6 h-6 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold mb-2">Internal announcements</h3>
+              <p class="text-gray-400 text-sm">
+                Share important information with staff and club leaders in one place.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group">
+              <div class="w-12 h-12 bg-cyan-500/20 rounded-xl flex items-center justify-center mb-4 group-hover:bg-cyan-500/30 transition-colors">
+                <svg class="w-6 h-6 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2z" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold mb-2">Basic dashboards</h3>
+              <p class="text-gray-400 text-sm">
+                Get a clear view of trainings and attendance to understand engagement.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group">
+              <div class="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center mb-4 group-hover:bg-orange-500/30 transition-colors">
+                <svg class="w-6 h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold mb-2">Access from anywhere</h3>
+              <p class="text-gray-400 text-sm">
+                Cloud-based web app that works on desktop, tablet or phone via browser.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing Teaser Section -->
+      <section class="w-full px-6 py-20 lg:py-28">
+        <div class="max-w-4xl mx-auto text-center">
+          <p class="text-club-green font-semibold mb-3 uppercase tracking-wide text-sm">Pricing</p>
+          <h2 id="pricing-title" class="text-3xl lg:text-4xl font-bold mb-6">
+            Simple pricing per club
+          </h2>
+          <p class="text-club-gray text-lg mb-10 max-w-2xl mx-auto">
+            Early access plans start at <strong>39€/month per club</strong>, with all current features included and unlimited athletes and teams. We’ll help you find the best setup for your club.
+          </p>
+          <button id="pricing-cta" class="px-8 py-3 bg-club-blue text-white font-semibold rounded-full hover:bg-blue-600 transition-all">
+            Request a demo
+          </button>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section class="w-full px-6 py-20 lg:py-28 bg-gradient-to-br from-club-blue via-blue-600 to-club-green">
+        <div class="max-w-4xl mx-auto text-center text-white">
+          <h2 id="cta-title" class="text-3xl lg:text-5xl font-bold mb-6">
+            Ready to see ClubSide in action?
+          </h2>
+          <p class="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
+            Tell us about your club and we’ll schedule a short live demo to show how ClubSide can fit your reality.
+          </p>
+          <button id="cta-button" class="px-10 py-5 bg-white text-club-blue font-bold rounded-full text-lg hover:bg-gray-100 transition-all hover:shadow-xl hover:shadow-black/20 hover-lift">
+            Request a demo
+          </button>
+          <p class="mt-6 text-blue-200 text-sm">
+            No commitment • We reply within 24–48 hours
+          </p>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="w-full px-6 py-12 bg-club-dark text-white">
+        <div class="max-w-6xl mx-auto">
+          <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-2">
+              <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none">
+                <rect x="2" y="2" width="36" height="36" rx="10" fill="url(#logoGradFooter)" />
+                <path d="M12 20C12 15.5817 15.5817 12 20 12C24.4183 12 28 15.5817 28 20C28 24.4183 24.4183 28 20 28" stroke="white" stroke-width="3" stroke-linecap="round" />
+                <circle cx="20" cy="20" r="4" fill="white" />
+                <defs>
+                  <linearGradient id="logoGradFooter" x1="2" y1="2" x2="38" y2="38">
+                    <stop stop-color="#1E5EF3" />
+                    <stop offset="1" stop-color="#10B981" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span class="text-lg font-bold">ClubSide</span>
+            </div>
+            <p class="text-gray-400 text-sm">© 2026 ClubSide. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Demo Request Modal -->
+    <div id="demo-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-6">
+      <div class="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl transform transition-all">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-2xl font-bold">Request a demo</h3>
+          <button id="close-modal" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="demo-form" class="space-y-4">
+          <div>
+            <label for="name" class="block text-sm font-medium text-club-gray mb-2">Full name</label>
+            <input type="text" id="name" name="name" required
+              class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-club-blue focus:ring-2 focus:ring-club-blue/20 outline-none transition-all"
+              placeholder="John Smith">
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-medium text-club-gray mb-2">Work email</label>
+            <input type="email" id="email" name="email" required
+              class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-club-blue focus:ring-2 focus:ring-club-blue/20 outline-none transition-all"
+              placeholder="john@club.com">
+          </div>
+
+          <div>
+            <label for="club" class="block text-sm font-medium text-club-gray mb-2">Club name</label>
+            <input type="text" id="club" name="club" required
+              class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-club-blue focus:ring-2 focus:ring-club-blue/20 outline-none transition-all"
+              placeholder="City Sports Club">
+          </div>
+
+          <div>
+            <label for="sports" class="block text-sm font-medium text-club-gray mb-2">Sports you run</label>
+            <input type="text" id="sports" name="sports"
+              class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-club-blue focus:ring-2 focus:ring-club-blue/20 outline-none transition-all"
+              placeholder="Football, volleyball, basketball">
+          </div>
+
+          <div>
+            <label for="country" class="block text-sm font-medium text-club-gray mb-2">Country</label>
+            <input type="text" id="country" name="country"
+              class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-club-blue focus:ring-2 focus:ring-club-blue/20 outline-none transition-all"
+              placeholder="Portugal">
+          </div>
+
+          <div>
+            <label for="members" class="block text-sm font-medium text-club-gray mb-2">Number of members</label>
+            <select id="members" name="members"
+              class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-club-blue focus:ring-2 focus:ring-club-blue/20 outline-none transition-all">
+              <option value="50">Less than 50</option>
+              <option value="200">50 - 200</option>
+              <option value="500">200 - 500</option>
+              <option value="1000">500 - 1,000</option>
+              <option value="1000+">More than 1,000</option>
+            </select>
+          </div>
+
+          <button type="submit"
+            class="w-full py-4 bg-club-blue text-white font-bold rounded-xl hover:bg-blue-600 transition-colors text-lg mt-2">
+            Submit request
+          </button>
+        </form>
+
+        <div id="success-message" class="hidden text-center py-8">
+          <div class="w-16 h-16 bg-club-green/10 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-club-green" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                clip-rule="evenodd" />
+            </svg>
+          </div>
+          <h4 class="text-xl font-bold mb-2">Thank you!</h4>
+          <p class="text-club-gray">
+            We’ll be in touch within 24–48 hours to schedule your personalized demo.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const modal = document.getElementById('demo-modal');
+      const demoForm = document.getElementById('demo-form');
+      const successMessage = document.getElementById('success-message');
+      const closeModalBtn = document.getElementById('close-modal');
+
+      function openModal() {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        demoForm.classList.remove('hidden');
+        successMessage.classList.add('hidden');
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      document.getElementById('nav-cta').addEventListener('click', openModal);
+      document.getElementById('hero-cta').addEventListener('click', openModal);
+      document.getElementById('pricing-cta').addEventListener('click', openModal);
+      document.getElementById('cta-button').addEventListener('click', openModal);
+      closeModalBtn.addEventListener('click', closeModal);
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      demoForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        // Aqui podes trocar por um fetch para Formspree/Getform/Zapier
+        demoForm.classList.add('hidden');
+        successMessage.classList.remove('hidden');
+        setTimeout(closeModal, 3000);
+      });
+    </script>
+  </body>
+</html>
